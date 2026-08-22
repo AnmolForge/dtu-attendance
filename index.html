@@ -4,74 +4,293 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Attendance</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <h2>EN201</h2>
-    <h2><u>August</u></h2>
-    <table>
-        <tr>
-            <th>MON  </th>
-            <TH>TUE  </TH>
-            <TH>WED</TH>
-            <TH>THU  </TH>
-            <TH>FRI  </TH>
-            <th>SAT</th>
-            <th>SUN</th>
-        </tr>
-        <tr>
-            <th></th>  
-            <th></th>
-            <th></th>
-            <th></th>
-            <th></th>
-            <th>1</th>
-            <th>2</th>
-        </tr>
-        <tr>
-            <th>3</th>  
-            <th>4</th>
-            <th>5</th>
-            <th>6</th>
-            <th>7</th>
-            <th>8</th>
-            <th>9</th>
-        </tr>
-        <tr>
-            <th>10</th>  
-            <th>11</th>
-            <th>12</th>
-            <th>13</th>
-            <th>14</th>
-            <th>15</th>
-            <th>16</th>
-        </tr>
-        <tr>
-            <th>17</th>  
-            <th>18</th>
-            <th>19</th>
-            <th>20</th>
-            <th>21</th>
-            <th>22</th>
-            <th>23</th>
-        </tr>
-        <tr>
-            <th>24</th>  
-            <th>25</th>
-            <th>26</th>
-            <th>27</th>
-            <th>28</th>
-            <th>29</th>
-            <th>30</th>
-        </tr>
-        <tr>
-            <th>31</th>  
-            <th></th>
-            <th></th>
-            <th></th>
-            <th></th>
-            <th></th>
-            <th></th>
-        </tr>
-    </table>
+    
+    <div class="calendar-container">
+        <h3>August</h3>
+        <table>
+            <tr>
+                <th>MON  </th>
+                <TH>TUE  </TH>
+                <TH>WED</TH>
+                <TH>THU  </TH>
+                <TH>FRI  </TH>
+                <th>SAT</th>
+                <th>SUN</th>
+            </tr>
+            <tr>
+                <td>
+                    <div class="date-cell">
+                        <span></span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>  
+                <td>
+                    <div class="date-cell">
+                        <span></span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span></span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span></span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span></span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>1</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>2</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="date-cell">
+                        <span>3</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>  
+                <td>
+                    <div class="date-cell">
+                        <span>4</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>5</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>6</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>7</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>8</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>9</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="date-cell">
+                        <span>10</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>  
+                <td>
+                    <div class="date-cell">
+                        <span>11</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>12</span>
+                        <span class="status-dot present"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>13</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>14</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>15</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>16</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="date-cell">
+                        <span>17</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>  
+                <td>
+                    <div class="date-cell">
+                        <span>18</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>19</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>20</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>21</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>22</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>23</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="date-cell">
+                        <span>24</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>  
+                <td>
+                    <div class="date-cell">
+                        <span>25</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>26</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>27</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>28</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>29</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span>30</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="date-cell">
+                        <span>31</span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>  
+                <td>
+                    <div class="date-cell">
+                        <span></span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span></span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span></span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span></span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span></span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+                <td>
+                    <div class="date-cell">
+                        <span></span>
+                        <span class="status-dot"></span>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+<script src="script.js"></script>
 </body>
 </html>
