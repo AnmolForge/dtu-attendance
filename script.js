@@ -1,6 +1,7 @@
 let currentMonth = 7;
 let currentYear = 2026;
-
+let workingdays = [1,2,3,4,5];
+let attendance={};
 const monthNames = [
     "January",
     "February",
@@ -15,16 +16,12 @@ const monthNames = [
     "November",
     "December"
 ];
-
 const monthName = document.getElementById("month-name");
 const calendarBody = document.getElementById("calendar-body");
 
 function generateCalendar() {
-
     monthName.textContent = monthNames[currentMonth] + " " + currentYear;
-
     calendarBody.innerHTML = "";
-
     const firstDay = new Date(currentYear, currentMonth, 1);
     const lastDay = new Date(currentYear, currentMonth + 1, 0);
 
@@ -35,7 +32,6 @@ function generateCalendar() {
     }
 
     let date = 1;
-
     for (let row = 0; row < 6; row++) {
 
         const tr = document.createElement("tr");
@@ -57,14 +53,31 @@ function generateCalendar() {
 
                 const number = document.createElement("span");
                 number.textContent = date;
+                const datekey =currentYear+"-"+currentMonth+"-"+date;
 
                 const dot = document.createElement("span");
                 dot.classList.add("status-dot");
+                if(attendance[datekey]){
+                    dot.classList.add("present");
+                }
 
                 dateCell.appendChild(number);
                 dateCell.appendChild(dot);
 
                 td.appendChild(dateCell);
+
+                if (workingdays.includes(col)) {
+                    dateCell.addEventListener("click", function () {
+                        if(attendance[datekey]){
+                            delete attendance[datekey];
+                            dot.classList.remove("present");
+                        }
+                        else{
+                            attendance[datekey] =true;
+                            dot.classList.add("present");
+                        }
+                    });
+                }
 
                 date++;
             }
