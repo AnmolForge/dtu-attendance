@@ -129,3 +129,82 @@ td{
 .stats-details p {
     margin: 5px 0;
 }
+
+/* EXTRA CLASS IOS STYLE POPUP   */
+.extra-class-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.18);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 9999;
+}
+
+.extra-class-popup {
+    width: 280px;
+
+    background: rgba(255, 255, 255, 0.78);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.extra-class-row {
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+    user-select: none;
+
+    transition: background 0.15s ease;
+}
+
+.extra-class-row:last-child {
+    border-bottom: none;
+}
+
+.extra-class-row:hover {
+    background: rgba(0, 0, 0, 0.045);
+}
+
+.extra-class-title {
+    font-weight: 600;
+    color: #222;
+
+    cursor: default;
+}
+
+.extra-class-present {
+    color: #34a853;
+}
+
+.extra-class-absent {
+    color: #e53935;
+}
+
+.extra-class-cancel {
+    color: #222;
+}

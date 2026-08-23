@@ -123,6 +123,105 @@ const monthNames = [
 const monthName = document.getElementById("month-name");
 const calendarBody = document.getElementById("calendar-body");
 
+function showExtraClassPopup(onChoice) {
+
+    // Overlay
+    const overlay = document.createElement("div");
+    overlay.classList.add("extra-class-overlay");
+
+    // Popup
+    const popup = document.createElement("div");
+    popup.classList.add("extra-class-popup");
+
+    // -------------------------
+    // Row 1: Title
+    // -------------------------
+
+    const title = document.createElement("div");
+    title.classList.add(
+        "extra-class-row",
+        "extra-class-title"
+    );
+
+    title.textContent = "Extra Class ?";
+
+    // -------------------------
+    // Row 2: Yes, Present
+    // -------------------------
+
+    const present = document.createElement("div");
+    present.classList.add(
+        "extra-class-row",
+        "extra-class-present"
+    );
+
+    present.textContent = "Yes, Present";
+
+    present.addEventListener("click", function () {
+
+        onChoice("present");
+
+        overlay.remove();
+    });
+
+    // -------------------------
+    // Row 3: Yes, Absent
+    // -------------------------
+
+    const absent = document.createElement("div");
+    absent.classList.add(
+        "extra-class-row",
+        "extra-class-absent"
+    );
+
+    absent.textContent = "Yes, Absent";
+
+    absent.addEventListener("click", function () {
+
+        onChoice("absent");
+
+        overlay.remove();
+    });
+
+    // -------------------------
+    // Row 4: Cancel
+    // -------------------------
+
+    const cancel = document.createElement("div");
+    cancel.classList.add(
+        "extra-class-row",
+        "extra-class-cancel"
+    );
+
+    cancel.textContent = "Cancel";
+
+    cancel.addEventListener("click", function () {
+
+        overlay.remove();
+    });
+
+    // -------------------------
+    // Build popup
+    // -------------------------
+
+    popup.appendChild(title);
+    popup.appendChild(present);
+    popup.appendChild(absent);
+    popup.appendChild(cancel);
+
+    overlay.appendChild(popup);
+
+    document.body.appendChild(overlay);
+
+    // Clicking outside the popup = cancel
+    overlay.addEventListener("click", function (event) {
+
+        if (event.target === overlay) {
+            overlay.remove();
+        }
+
+    });
+}
 function generateCalendar() {
     const subject = getCurrentSubject();
     const subjectAttendance = getCurrentAttendance();
@@ -218,21 +317,26 @@ function generateCalendar() {
 
                     dateCell.addEventListener("click", function () {
 
-                        // Already an extra class
+                        // ----------------------------------------
+                        // ALREADY AN EXTRA CLASS
+                        // ----------------------------------------
+
                         if (subjectExtraClasses[datekey]) {
 
-                            if (subjectAttendance[datekey]) {
+                            // Remove the extra class completely
+                            delete subjectExtraClasses[datekey];
 
-                                delete subjectAttendance[datekey];
-                                dot.classList.remove("present");
+                            // Remove attendance for that date
+                            delete subjectAttendance[datekey];
 
-                            }
-                            else {
+                            // Remove both possible dot states
+                            dot.classList.remove("present");
+                            dot.classList.remove("absent");
 
-                                subjectAttendance[datekey] = true;
-                                dot.classList.add("present");
-
-                            }
+                            localStorage.setItem(
+                                "extraClasses",
+                                JSON.stringify(extraClasses)
+                            );
 
                             localStorage.setItem(
                                 "attendance",
@@ -241,40 +345,71 @@ function generateCalendar() {
 
                             updateStats();
 
+                            return;
                         }
 
-                        // Not an extra class yet
-                        else {
+                        // ----------------------------------------
+                        // NOT AN EXTRA CLASS YET
+                        // ----------------------------------------
 
-                            const extraClass = confirm("Extra class?");
+                        showExtraClassPopup(function (choice) {
 
-                            if (extraClass) {
+                            // -------------------------
+                            // YES, PRESENT
+                            // -------------------------
+
+                            if (choice === "present") {
 
                                 subjectExtraClasses[datekey] = true;
-                                subjectAttendance[datekey] = true;
+                                subjectAttendance[datekey] = "present";
 
+                                dot.classList.remove("absent");
                                 dot.classList.add("present");
-
-                                localStorage.setItem(
-                                    "extraClasses",
-                                    JSON.stringify(extraClasses)
-                                );
-
-                                localStorage.setItem(
-                                    "attendance",
-                                    JSON.stringify(attendance)
-                                );
-
-                                updateStats();
-
                             }
 
-                        }
+                            // -------------------------
+                            // YES, ABSENT
+                            // -------------------------
 
+                            else if (choice === "absent") {
+
+                                subjectExtraClasses[datekey] = true;
+                                subjectAttendance[datekey] = "absent";
+
+                                dot.classList.remove("present");
+                                dot.classList.add("absent");
+                            }
+
+                            // -------------------------
+                            // SAVE
+                            // -------------------------
+
+                            localStorage.setItem(
+                                "extraClasses",
+                                JSON.stringify(extraClasses)
+                            );
+
+                            localStorage.setItem(
+                                "attendance",
+                                JSON.stringify(attendance)
+                            );
+
+                            updateStats();
+                        });
+
+                        localStorage.setItem(
+                            "extraClasses",
+                            JSON.stringify(extraClasses)
+                        );
+
+                        localStorage.setItem(
+                            "attendance",
+                            JSON.stringify(attendance)
+                        );
+
+                        updateStats();
                     });
-
                 }
-
                 date++;
             }
 
