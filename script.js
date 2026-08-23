@@ -303,19 +303,50 @@ function updateStats() {
     const startDate = new Date(2026, 7, 3);
 
     const today = new Date();
-    today.setHours(23, 59, 59, 999);
+    today.setHours(0, 0, 0, 0);
+
+    // Find the furthest date that has been interacted with
+    let latestDate = new Date(today);
+
+    for (const key in subjectAttendance) {
+
+        const [year, month, date] = key.split("-").map(Number);
+
+        const d = new Date(year, month - 1, date);
+        d.setHours(0, 0, 0, 0);
+
+        if (d > latestDate) {
+            latestDate = d;
+        }
+    }
+
+    for (const key in subjectExtraClasses) {
+
+        const [year, month, date] = key.split("-").map(Number);
+
+        const d = new Date(year, month - 1, date);
+        d.setHours(0, 0, 0, 0);
+
+        if (d > latestDate) {
+            latestDate = d;
+        }
+    }
 
     // --------------------------------
-    // OVERALL: SEMESTER START → TODAY
+    // OVERALL ATTENDANCE
     // --------------------------------
 
-    for (let d = new Date(startDate); d <= today; d.setDate(d.getDate() + 1)) {
+    for (
+        let d = new Date(startDate);
+        d <= latestDate;
+        d.setDate(d.getDate() + 1)
+    ) {
 
-        const day = d.getDay();
+        const jsDay = d.getDay();
 
-        // Convert Sunday-based JS day to our timetable system:
-        // Monday = 1 ... Sunday = 7
-        const timetableDay = day === 0 ? 7 : day;
+        // Our timetable:
+        // Monday = 1 ... Friday = 5
+        const timetableDay = jsDay === 0 ? 7 : jsDay;
 
         const datekey =
             d.getFullYear() +
@@ -324,17 +355,17 @@ function updateStats() {
             "-" +
             d.getDate();
 
-        const isScheduled = subject.days.includes(timetableDay);
-        const isExtra = subjectExtraClasses[datekey] === true;
+        const status = subjectAttendance[datekey];
 
-        // A class exists only if:
-        // 1. It is normally scheduled
-        // OR
-        // 2. It was explicitly added as an extra class
+        const isScheduled =
+            subject.days.includes(timetableDay);
 
+        const isExtra =
+            subjectExtraClasses[datekey] === true;
+
+        // Date is relevant only if it is
+        // either scheduled or an extra class
         if (isScheduled || isExtra) {
-
-            const status = subjectAttendance[datekey];
 
             if (status === "present") {
                 overallTotal++;
@@ -344,6 +375,8 @@ function updateStats() {
             else if (status === "absent") {
                 overallTotal++;
             }
+
+            // No status = don't count
         }
     }
 
@@ -351,25 +384,22 @@ function updateStats() {
     // CURRENT MONTH
     // --------------------------------
 
-    const monthStart = new Date(currentYear, currentMonth, 1);
+    const monthStart =
+        new Date(currentYear, currentMonth, 1);
 
-    const monthEnd = new Date(
-        currentYear,
-        currentMonth + 1,
-        0
-    );
-
-    const effectiveEnd = monthEnd < today ? monthEnd : today;
+    const monthEnd =
+        new Date(currentYear, currentMonth + 1, 0);
 
     for (
         let d = new Date(monthStart);
-        d <= effectiveEnd;
+        d <= monthEnd;
         d.setDate(d.getDate() + 1)
     ) {
 
-        const day = d.getDay();
+        const jsDay = d.getDay();
 
-        const timetableDay = day === 0 ? 7 : day;
+        const timetableDay =
+            jsDay === 0 ? 7 : jsDay;
 
         const datekey =
             d.getFullYear() +
@@ -378,12 +408,16 @@ function updateStats() {
             "-" +
             d.getDate();
 
-        const isScheduled = subject.days.includes(timetableDay);
-        const isExtra = subjectExtraClasses[datekey] === true;
+        const status =
+            subjectAttendance[datekey];
+
+        const isScheduled =
+            subject.days.includes(timetableDay);
+
+        const isExtra =
+            subjectExtraClasses[datekey] === true;
 
         if (isScheduled || isExtra) {
-
-            const status = subjectAttendance[datekey];
 
             if (status === "present") {
                 monthTotal++;
@@ -393,6 +427,8 @@ function updateStats() {
             else if (status === "absent") {
                 monthTotal++;
             }
+
+            // No status = don't count
         }
     }
 
@@ -400,8 +436,11 @@ function updateStats() {
     // ABSENT
     // --------------------------------
 
-    const overallAbsent = overallTotal - overallPresent;
-    const monthAbsent = monthTotal - monthPresent;
+    const overallAbsent =
+        overallTotal - overallPresent;
+
+    const monthAbsent =
+        monthTotal - monthPresent;
 
     // --------------------------------
     // PERCENTAGE
@@ -440,7 +479,8 @@ function updateStats() {
     document.querySelector(".progress-value").textContent =
         overallPercentage.toFixed(1) + "%";
 
-    const ring = document.querySelector(".progress-ring");
+    const ring =
+        document.querySelector(".progress-ring");
 
     ring.style.background =
         `conic-gradient(#4caf50 ${overallPercentage * 3.6}deg, #ddd 0deg)`;
