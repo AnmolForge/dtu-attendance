@@ -86,7 +86,17 @@ function changeSubject(direction) {
     updateStats();
 }
 let attendance=JSON.parse(localStorage.getItem("attendance")) || {};
+let extraClasses = JSON.parse(localStorage.getItem("extraClasses")) || {};
 
+function getCurrentExtraClasses() {
+
+    if (!extraClasses[currentSubject]) {
+        extraClasses[currentSubject] = {};
+    }
+
+    return extraClasses[currentSubject];
+
+}
 function getCurrentAttendance() {
 
     if (!attendance[currentSubject]) {
@@ -116,6 +126,7 @@ const calendarBody = document.getElementById("calendar-body");
 function generateCalendar() {
     const subject = getCurrentSubject();
     const subjectAttendance = getCurrentAttendance();
+    const subjectExtraClasses = getCurrentExtraClasses();
     monthName.textContent = monthNames[currentMonth] + " " + currentYear;
     calendarBody.innerHTML = "";
     const firstDay = new Date(currentYear, currentMonth, 1);
@@ -162,19 +173,81 @@ function generateCalendar() {
 
                 td.appendChild(dateCell);
 
-                if (subject.days.includes(col)) {
-                    dateCell.addEventListener("click", function () {
+                if(subject.days.includes(col)){
+                    dateCell.addEventListener("click", function(){
                         if(subjectAttendance[datekey]){
                             delete subjectAttendance[datekey];
                             dot.classList.remove("present");
+
                         }
                         else{
-                            subjectAttendance[datekey] =true;
+                            subjectAttendance[datekey]=true;
                             dot.classList.add("present");
                         }
                         localStorage.setItem("attendance",JSON.stringify(attendance));
                         updateStats();
+                    
                     });
+                }
+                else {
+
+                    dateCell.addEventListener("click", function () {
+
+                        // Already an extra class
+                        if (subjectExtraClasses[datekey]) {
+
+                            if (subjectAttendance[datekey]) {
+
+                                delete subjectAttendance[datekey];
+                                dot.classList.remove("present");
+
+                            }
+                            else {
+
+                                subjectAttendance[datekey] = true;
+                                dot.classList.add("present");
+
+                            }
+
+                            localStorage.setItem(
+                                "attendance",
+                                JSON.stringify(attendance)
+                            );
+
+                            updateStats();
+
+                        }
+
+                        // Not an extra class yet
+                        else {
+
+                            const extraClass = confirm("Extra class?");
+
+                            if (extraClass) {
+
+                                subjectExtraClasses[datekey] = true;
+                                subjectAttendance[datekey] = true;
+
+                                dot.classList.add("present");
+
+                                localStorage.setItem(
+                                    "extraClasses",
+                                    JSON.stringify(extraClasses)
+                                );
+
+                                localStorage.setItem(
+                                    "attendance",
+                                    JSON.stringify(attendance)
+                                );
+
+                                updateStats();
+
+                            }
+
+                        }
+
+                    });
+
                 }
 
                 date++;
