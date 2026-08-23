@@ -12,33 +12,73 @@
 
 <body>
     <h2>EN201</h2>
-    
-    <div class="calendar-container">
+   <div class="main-content">
+        <div class="calendar-container">
 
-        <div class="calendar-header">
-            <button id="prev-month">←</button>
+            <div class="calendar-header">
+                <button id="prev-month">←</button>
 
-            <h3 id="month-name"></h3>
+                <h3 id="month-name"></h3>
 
-            <button id="next-month">→</button>
+                <button id="next-month">→</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mon</th>
+                        <th>Tue</th>
+                        <th>Wed</th>
+                        <th>Thu</th>
+                        <th>Fri</th>
+                        <th>Sat</th>
+                        <th>Sun</th>
+                    </tr>
+                </thead>
+
+                <tbody id="calendar-body"></tbody>
+            </table>
+
         </div>
+        <div class="attendance-stats">
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Mon</th>
-                    <th>Tue</th>
-                    <th>Wed</th>
-                    <th>Thu</th>
-                    <th>Fri</th>
-                    <th>Sat</th>
-                    <th>Sun</th>
-                </tr>
-            </thead>
+            <div class="progress-ring">
+                <div class="progress-value">0%</div>
+            </div>
 
-            <tbody id="calendar-body"></tbody>
-        </table>
+            <div class="stats-details">
 
+                <h2>Overall Attendance</h2>
+
+                <p>
+                    <span id="overall-present">0</span>
+                    /
+                    <span id="overall-total">0</span>
+                    classes attended
+                </p>
+
+                <p>
+                    <span id="overall-absent">0</span> absent
+                </p>
+
+                <hr>
+
+                <h3 id="stats-month">August 2026</h3>
+
+                <p>
+                    <span id="month-present">0</span>
+                    /
+                    <span id="month-total">0</span>
+                    classes attended
+                </p>
+
+                <p>
+                    <span id="month-absent">0</span> absent
+                </p>
+
+            </div>
+
+        </div>
     </div>
 <script src="script.js"></script>
 </body>

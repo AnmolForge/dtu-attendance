@@ -77,6 +77,7 @@ function generateCalendar() {
                             dot.classList.add("present");
                         }
                         localStorage.setItem("attendance",JSON.stringify(attendance));
+                        updateStats();
                     });
                 }
 
@@ -93,8 +94,108 @@ function generateCalendar() {
         }
     }
 }
+function updateStats() {
+    let overallTotal = 0;
+    let overallPresent = 0;
+    let monthTotal = 0;
+    let monthPresent = 0;
 
+    // Start of semester
+    const startDate = new Date(2026, 7, 3);
+
+    // Today
+    const today = new Date();
+
+    // Calculate overall working days
+    for (
+        let d = new Date(startDate);
+        d <= today;
+        d.setDate(d.getDate() + 1)
+    ) {
+        const day = d.getDay();
+
+        if (day !== 0 && day !== 6) {
+            overallTotal++;
+        }
+    }
+
+    // Calculate overall present
+    for (let key in attendance) {
+        const parts = key.split("-");
+
+        const year = Number(parts[0]);
+        const month = Number(parts[1]) - 1;
+        const date = Number(parts[2]);
+
+        const attendanceDate = new Date(year, month, date);
+
+        if (attendanceDate >= startDate && attendanceDate <= today) {
+            overallPresent++;
+        }
+    }
+
+    // Calculate current month's working days
+    const lastDay = new Date(currentYear, currentMonth + 1, 0);
+
+    for (let d = 1; d <= lastDay.getDate(); d++) {
+
+        const date = new Date(currentYear, currentMonth, d);
+        const day = date.getDay();
+
+        if (day !== 0 && day !== 6) {
+            monthTotal++;
+        }
+    }
+
+    // Calculate current month's present
+    for (let key in attendance) {
+
+        const parts = key.split("-");
+
+        const year = Number(parts[0]);
+        const month = Number(parts[1]) - 1;
+
+        if (year === currentYear && month === currentMonth) {
+            monthPresent++;
+        }
+    }
+
+    // Calculate absent
+    const overallAbsent = overallTotal - overallPresent;
+    const monthAbsent = monthTotal - monthPresent;
+
+    // Calculate percentages
+    const overallPercentage =
+        overallTotal === 0
+            ? 0
+            : (overallPresent / overallTotal) * 100;
+
+    const monthPercentage =
+        monthTotal === 0
+            ? 0
+            : (monthPresent / monthTotal) * 100;
+
+    // Update HTML
+    document.getElementById("overall-present").textContent = overallPresent;
+    document.getElementById("overall-total").textContent = overallTotal;
+    document.getElementById("overall-absent").textContent = overallAbsent;
+
+    document.getElementById("month-present").textContent = monthPresent;
+    document.getElementById("month-total").textContent = monthTotal;
+    document.getElementById("month-absent").textContent = monthAbsent;
+
+    document.getElementById("stats-month").textContent =
+        monthNames[currentMonth] + " " + currentYear;
+
+    document.querySelector(".progress-value").textContent =
+        overallPercentage.toFixed(1) + "%";
+    const ring = document.querySelector(".progress-ring");
+
+    ring.style.background =
+        `conic-gradient(#4caf50 ${overallPercentage * 3.6}deg, #ddd 0deg)`;
+}
 generateCalendar();
+updateStats();
 function changeMonth(direction) {
 
     const calendar = document.querySelector(".calendar-container");
@@ -117,7 +218,7 @@ function changeMonth(direction) {
         }
 
         generateCalendar();
-
+        updateStats();
         calendar.style.transform = "translateX(" + (direction * -20) + "px)";
 
         setTimeout(() => {

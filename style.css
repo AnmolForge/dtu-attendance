@@ -4,6 +4,14 @@ body{
     background-image: url("po light.jpeg");
     background-size: cover;
 }
+.main-content{
+    display: flex;
+    gap: 300px;
+    margin: 10px;
+}
+.attendance-stats {
+    align-self: flex-start;
+}
 .calendar-header{
     display: flex;
     align-items: center;
@@ -73,4 +81,48 @@ td{
 }
 .status-dot.present{
     background-color: rgb(38, 202, 38);
+}
+.attendance-stats {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-top: 30px;
+    padding: 25px;
+}
+
+.progress-ring {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(#4caf50 0deg, #ddd 0deg);
+}
+
+.progress-ring::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: white;
+    border-radius: 50%;
+}
+
+.progress-value {
+    position: relative;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.stats-details h2 {
+    margin: 0 0 10px;
+}
+
+.stats-details h3 {
+    margin-bottom: 5px;
+}
+
+.stats-details p {
+    margin: 5px 0;
 }
