@@ -1,7 +1,101 @@
 let currentMonth = 7;
 let currentYear = 2026;
-let workingdays = [1,2,3,4,5];
+
+const universityData = {
+
+    ENE: {
+
+        "3": {
+
+            A: {
+
+                subjects: {
+
+                    EN201: {
+                        name: "Strength of Materials",
+                        days: [1, 2, 3]
+                    },
+
+                    EN203: {
+                        name: "Surveying",
+                        days: [1, 4, 5]
+                    },
+
+                    EN205: {
+                        name: "Water",
+                        days: [2, 3, 5]
+                    },
+
+                    EN207: {
+                        name: "Instrumentation",
+                        days: [1, 4, 5]
+                    },
+
+                    EN209: {
+                        name: "Environmental Chemistry",
+                        days: [1, 2, 3]
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+};
+
+let currentBranch = "ENE";
+let currentSemester = "3";
+let currentSection = "A";
+let currentSubject = "EN201";
+const subjectCodes = Object.keys(
+    universityData[currentBranch][currentSemester][currentSection].subjects
+);
+
+const subjectName = document.getElementById("subject-name");
+
+function getCurrentSubject() {
+
+    return universityData[currentBranch]
+        [currentSemester]
+        [currentSection]
+        .subjects[currentSubject];
+
+}
+function changeSubject(direction) {
+
+    let currentIndex = subjectCodes.indexOf(currentSubject);
+
+    currentIndex += direction;
+
+    if (currentIndex < 0) {
+        currentIndex = subjectCodes.length - 1;
+    }
+
+    if (currentIndex >= subjectCodes.length) {
+        currentIndex = 0;
+    }
+
+    currentSubject = subjectCodes[currentIndex];
+
+    subjectName.textContent = currentSubject;
+
+    generateCalendar();
+    updateStats();
+}
 let attendance=JSON.parse(localStorage.getItem("attendance")) || {};
+
+function getCurrentAttendance() {
+
+    if (!attendance[currentSubject]) {
+        attendance[currentSubject] = {};
+    }
+
+    return attendance[currentSubject];
+
+}
 const monthNames = [
     "January",
     "February",
@@ -20,6 +114,8 @@ const monthName = document.getElementById("month-name");
 const calendarBody = document.getElementById("calendar-body");
 
 function generateCalendar() {
+    const subject = getCurrentSubject();
+    const subjectAttendance = getCurrentAttendance();
     monthName.textContent = monthNames[currentMonth] + " " + currentYear;
     calendarBody.innerHTML = "";
     const firstDay = new Date(currentYear, currentMonth, 1);
@@ -57,7 +153,7 @@ function generateCalendar() {
 
                 const dot = document.createElement("span");
                 dot.classList.add("status-dot");
-                if(attendance[datekey]){
+                if(subjectAttendance[datekey]){
                     dot.classList.add("present");
                 }
 
@@ -66,14 +162,14 @@ function generateCalendar() {
 
                 td.appendChild(dateCell);
 
-                if (workingdays.includes(col)) {
+                if (subject.days.includes(col)) {
                     dateCell.addEventListener("click", function () {
-                        if(attendance[datekey]){
-                            delete attendance[datekey];
+                        if(subjectAttendance[datekey]){
+                            delete subjectAttendance[datekey];
                             dot.classList.remove("present");
                         }
                         else{
-                            attendance[datekey] =true;
+                            subjectAttendance[datekey] =true;
                             dot.classList.add("present");
                         }
                         localStorage.setItem("attendance",JSON.stringify(attendance));
@@ -234,4 +330,11 @@ document.getElementById("prev-month").addEventListener("click", function () {
 
 document.getElementById("next-month").addEventListener("click", function () {
     changeMonth(1);
+});
+document.getElementById("prev-subject").addEventListener("click", function () {
+    changeSubject(-1);
+});
+
+document.getElementById("next-subject").addEventListener("click", function () {
+    changeSubject(1);
 });
