@@ -1,7 +1,7 @@
 let currentMonth = 7;
 let currentYear = 2026;
 let workingdays = [1,2,3,4,5];
-let attendance={};
+let attendance=JSON.parse(localStorage.getItem("attendance")) || {};
 const monthNames = [
     "January",
     "February",
@@ -53,7 +53,7 @@ function generateCalendar() {
 
                 const number = document.createElement("span");
                 number.textContent = date;
-                const datekey =currentYear+"-"+currentMonth+"-"+date;
+                const datekey =currentYear+"-"+(currentMonth+1)+"-"+date;
 
                 const dot = document.createElement("span");
                 dot.classList.add("status-dot");
@@ -76,6 +76,7 @@ function generateCalendar() {
                             attendance[datekey] =true;
                             dot.classList.add("present");
                         }
+                        localStorage.setItem("attendance",JSON.stringify(attendance));
                     });
                 }
 
