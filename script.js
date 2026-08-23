@@ -64,6 +64,7 @@ function getCurrentSubject() {
         .subjects[currentSubject];
 
 }
+subjectName.textContent = getCurrentSubject().name;
 function changeSubject(direction) {
 
     let currentIndex = subjectCodes.indexOf(currentSubject);
@@ -80,7 +81,7 @@ function changeSubject(direction) {
 
     currentSubject = subjectCodes[currentIndex];
 
-    subjectName.textContent = currentSubject;
+    subjectName.textContent = getCurrentSubject().name;
 
     generateCalendar();
     updateStats();
