@@ -1,9 +1,13 @@
-body{
+body {
     font-family: Arial, sans-serif;
     margin: 40px;
     background-image: url("po light.jpeg");
     background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 0.4s ease;
 }
+
 .main-content{
     display: flex;
     gap: 300px;
@@ -25,9 +29,10 @@ body{
 .subject-switcher h2 {
     margin: 0;
 
-    font-family: "Inter", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 27px;
     font-weight: 300;
+    font-style: italic;
     letter-spacing: 0.2px;
 
     color: #222;
@@ -163,14 +168,22 @@ td{
     position: absolute;
     width: 100px;
     height: 100px;
-    background: white;
+    background: rgba(255, 255, 255, 0.85);
     border-radius: 50%;
+}
+body.dark-mode .progress-ring::before {
+    background: rgba(20, 20, 20, 0.75);
 }
 
 .progress-value {
     position: relative;
     font-size: 24px;
     font-weight: bold;
+    color: #222;
+}
+
+body.dark-mode .progress-value {
+    color: #f1f1f1;
 }
 
 .stats-details h2 {
@@ -262,4 +275,82 @@ td{
 
 .extra-class-cancel {
     color: #222;
+}
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.35);
+
+    color: #333;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.2s ease;
+
+    z-index: 1000;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.65);
+    transform: scale(1.08);
+}
+
+.theme-toggle:active {
+    transform: scale(0.94);
+}
+body.dark-mode {
+    background-color: #121212;
+    color: #f1f1f1;
+}
+
+body.dark-mode .theme-toggle {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+body.dark-mode .subject-switcher h2 {
+    color: #f1f1f1;
+}
+
+body.dark-mode .subject-switcher button {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+body.dark-mode .calendar-container {
+    background: rgba(20, 20, 20, 0.45);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+body.dark-mode .calendar-header button {
+    color: #fff;
+}
+
+body.dark-mode th,
+body.dark-mode td {
+    color: #f1f1f1;
+}
+
+body.dark-mode .stats-details {
+    color: #f1f1f1;
+}
+body.dark-mode {
+    background-image: url("wp13166463-kung-fu-panda-tai-lung-wallpapers.png");
 }
