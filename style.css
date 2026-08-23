@@ -80,7 +80,10 @@ td{
     border-radius: 50%;
 }
 .status-dot.present{
-    background-color: rgb(38, 202, 38);
+    background-color: rgb(4, 152, 4);
+}
+.status-dot.absent {
+    background-color: red;
 }
 .attendance-stats {
     display: flex;
