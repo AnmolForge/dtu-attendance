@@ -463,15 +463,7 @@ async function initializeAttendanceApp(uid) {
                                 }
 
 
-                                localStorage.setItem(
-                                    "extraClasses",
-                                    JSON.stringify(extraClasses)
-                                );
-
-                                localStorage.setItem(
-                                    "attendance",
-                                    JSON.stringify(attendance)
-                                );
+                                persistAttendance();
 
                                 updateStats();
 
