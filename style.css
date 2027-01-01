@@ -424,3 +424,6 @@ body.dark-mode {
     border-radius: 7px;
     border: 1px solid #ccc;
 }
+[hidden] {
+    display: none !important;
+}
