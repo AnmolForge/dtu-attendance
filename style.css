@@ -354,3 +354,73 @@ body.dark-mode .stats-details {
 body.dark-mode {
     background-image: url("wp13166463-kung-fu-panda-tai-lung-wallpapers.png");
 }
+
+
+/* Authentication screen */
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 380px;
+    padding: 40px 30px;
+    text-align: center;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.login-card h1 {
+    margin-bottom: 10px;
+}
+
+.login-card p {
+    margin-bottom: 25px;
+}
+
+#google-login {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#google-login:hover {
+    background: #f5f5f5;
+}
+
+.login-error {
+    color: #d32f2f;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.app-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 25px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+}
+
+#logout-button {
+    padding: 8px 14px;
+    cursor: pointer;
+    border-radius: 7px;
+    border: 1px solid #ccc;
+}
