@@ -4,13 +4,22 @@ import {
     logOut,
     watchAuthState
 } from "./auth.js";
+import {
+    loadUserAttendance,
+    saveUserAttendance
+} from "./firebase/attendance.js";
 
 
 // ==========================================
 // ATTENDANCE APPLICATION
 // ==========================================
 
-function initializeAttendanceApp() {
+async function initializeAttendanceApp(uid) {
+
+    // Load this account's records before rendering or accepting edits.
+    const initialData = await loadUserAttendance(uid);
+    let attendance = initialData.attendance;
+    let extraClasses = initialData.extraClasses;
 
     let currentMonth = 7;
     let currentYear = 2026;
@@ -107,11 +116,23 @@ function initializeAttendanceApp() {
 
 
     // ==========================================
-    // LOCAL STORAGE
+    // FIRESTORE PERSISTENCE
     // ==========================================
 
-    let attendance = JSON.parse(localStorage.getItem("attendance")) || {};
-    let extraClasses = JSON.parse(localStorage.getItem("extraClasses")) || {};
+    const syncStatus = document.getElementById("sync-status");
+
+    function persistAttendance() {
+        syncStatus.textContent = "Saving...";
+
+        saveUserAttendance(uid, attendance, extraClasses)
+            .then(() => {
+                syncStatus.textContent = "Synced";
+            })
+            .catch((error) => {
+                console.error("Attendance sync failed:", error);
+                syncStatus.textContent = "Sync failed";
+            });
+    }
 
 
     function getCurrentExtraClasses() {
@@ -376,10 +397,7 @@ function initializeAttendanceApp() {
                             }
 
 
-                            localStorage.setItem(
-                                "attendance",
-                                JSON.stringify(attendance)
-                            );
+                            persistAttendance();
 
                             updateStats();
 
@@ -409,15 +427,7 @@ function initializeAttendanceApp() {
                                 dot.classList.remove("absent");
 
 
-                                localStorage.setItem(
-                                    "extraClasses",
-                                    JSON.stringify(extraClasses)
-                                );
-
-                                localStorage.setItem(
-                                    "attendance",
-                                    JSON.stringify(attendance)
-                                );
+                                persistAttendance();
 
                                 updateStats();
 
@@ -453,15 +463,7 @@ function initializeAttendanceApp() {
                                 }
 
 
-                                localStorage.setItem(
-                                    "extraClasses",
-                                    JSON.stringify(extraClasses)
-                                );
-
-                                localStorage.setItem(
-                                    "attendance",
-                                    JSON.stringify(attendance)
-                                );
+                                persistAttendance();
 
                                 updateStats();
 
@@ -932,7 +934,7 @@ logoutButton.addEventListener("click", async () => {
 // AUTH STATE LISTENER
 // ==========================================
 
-watchAuthState((user) => {
+watchAuthState(async (user) => {
 
     if (user) {
 
@@ -948,24 +950,33 @@ watchAuthState((user) => {
         userEmail.textContent = user.email || "";
 
 
-        // Initialize dashboard only once
-
+        // Load the signed-in user's cloud data before initializing the dashboard.
         if (!appInitialized) {
-
-            initializeAttendanceApp();
-
-            appInitialized = true;
-
+            try {
+                await initializeAttendanceApp(user.uid);
+                appInitialized = true;
+                document.getElementById("sync-status").textContent = "Synced";
+            } catch (error) {
+                console.error("Could not load attendance from Firestore:", error);
+                app.hidden = true;
+                loginScreen.hidden = false;
+                loginError.textContent =
+                    "Could not load your attendance data. Please refresh and try again.";
+            }
         }
 
     }
 
     else {
 
-        // User is not authenticated
+        // Reload after sign-out so a later account cannot reuse the previous
+        // account's in-memory attendance data or event-handler closures.
+        if (appInitialized) {
+            window.location.reload();
+            return;
+        }
 
         app.hidden = true;
-
         loginScreen.hidden = false;
 
     }
